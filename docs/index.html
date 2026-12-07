@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Sunghun Cho's applied data science portfolio, featuring EV charging accessibility and music genre classification.">
+    <meta name="theme-color" content="#f6f5ed">
+    <title>Sunghun Cho | Applied Data Science Portfolio</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header shell">
+      <a class="wordmark" href="#about">Sunghun Cho</a>
+      <nav aria-label="Main navigation">
+        <ul class="nav-list">
+          <li><a href="#about">About</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#reflection">Reflection</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main id="main" class="shell" tabindex="-1">
+      <section id="about" class="hero" aria-labelledby="name">
+        <div class="hero-content">
+          <p class="eyebrow"><span aria-hidden="true"></span> Applied data science ePortfolio</p>
+          <h1 id="name">Sunghun Cho</h1>
+          <p class="hero-intro">I built backend services for payment systems. At UVic, I’m learning to design data tools that help people make decisions, even when the data is incomplete.</p>
+          <a class="button" href="#projects">Explore my projects <span aria-hidden="true">↘</span></a>
+        </div>
+        <dl class="profile">
+          <div>
+            <dt>Education</dt>
+            <dd>University of Victoria</dd>
+            <dd>Master of Engineering in Applied Data Science</dd>
+          </div>
+          <div>
+            <dt>Experience</dt>
+            <dd>Backend development at ComFac</dd>
+            <dd>Java and Spring Boot for payment infrastructure</dd>
+          </div>
+          <div>
+            <dt>Focus</dt>
+            <dd>Data engineering and applied machine learning</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="projects" class="section" aria-labelledby="projects-title">
+        <div class="section-heading">
+          <h2 id="projects-title">Selected projects</h2>
+          <p>Graduate coursework at the University of Victoria</p>
+        </div>
+
+        <div class="project-grid">
+          <article class="project" id="pluggedin" aria-labelledby="pluggedin-title">
+            <figure class="project-visual station-visual">
+              <figcaption>Station Finder demo · Vancouver area</figcaption>
+              <div class="station-total"><strong>20</strong> <span>charging stations</span></div>
+              <div class="station-bar" aria-hidden="true"></div>
+              <div class="station-legend" role="group" aria-label="Station status counts">
+                <span><i aria-hidden="true"></i><b>1</b> Available</span>
+                <span><i aria-hidden="true"></i><b>19</b> Needs review</span>
+              </div>
+            </figure>
+
+            <div class="project-body">
+              <p class="project-field">EV charging accessibility</p>
+              <h3 id="pluggedin-title">PluggedIn</h3>
+              <p class="project-lede">Can this driver use this charger when they arrive?</p>
+              <p>Our team built a Station Finder prototype that checks charging compatibility, station hours, access and payment for a specific driver and vehicle. I worked with Elias Dockal and Jungwon Youn.</p>
+
+              <h4>My contribution</h4>
+              <p>I designed the SQLite schema for connector compatibility, access rules and payment options. I learned how to represent these details so that the app could show users which checks still needed confirmation.</p>
+
+              <h4>What the demo showed</h4>
+              <p>In our Vancouver-area demo, DoubleTree was flagged for review because vehicle access needed confirmation. That station’s hours, payment and connection checks passed in the demo.</p>
+
+              <div class="project-links">
+                <a class="text-link" href="https://www.youtube.com/watch?v=TrnINpTGuY8">Watch the team demo <span aria-hidden="true">↗</span></a>
+                <a class="text-link" href="https://github.com/chohoon901/PluggedIn">View the repository <span aria-hidden="true">↗</span></a>
+              </div>
+
+              <details class="evidence">
+                <summary>See the Station Finder results</summary>
+                <figure class="screen">
+                  <a href="./assets/station-finder.png">
+                    <img src="./assets/station-finder.png" width="2537" height="1339" loading="lazy" alt="Station Finder displays 1 available station, 19 stations needing review and the vehicle-access check for DoubleTree.">
+                  </a>
+                  <figcaption>DoubleTree’s site and vehicle access check is marked Needs review. Select the screenshot to read the full details.</figcaption>
+                </figure>
+              </details>
+            </div>
+          </article>
+
+          <article class="project" id="ai-composer" aria-labelledby="composer-title">
+            <figure class="project-visual genre-visual">
+              <figcaption>Genre Classification Lab · App workflow</figcaption>
+              <ol class="workflow">
+                <li><span>Load</span><strong>Music4All data</strong></li>
+                <li><span>Prepare</span><strong>Audio features</strong></li>
+                <li><span>Run</span><strong>Naive Bayes</strong></li>
+                <li><span>Compare</span><strong>Classifier results</strong></li>
+              </ol>
+            </figure>
+
+            <div class="project-body">
+              <p class="project-field">Music genre classification</p>
+              <h3 id="composer-title">AI Composer</h3>
+              <p class="project-lede">How does the app turn audio into a genre prediction?</p>
+              <p>The project includes a Streamlit Genre Classification Lab. It can load Music4All tracks and extract audio features, or use bundled sample features to run the workflow.</p>
+
+              <h4>My contribution</h4>
+              <p>I worked on the <code>genre</code> module, which prepares the dataset and features and runs classification experiments. Gaussian Naive Bayes provides the baseline. Random Forest is one of the models compared against it.</p>
+
+              <h4>What the app shows</h4>
+              <p>The lab uses the same train and test split for classifier comparison. Its confusion matrices show which predicted genres match the labels and where the models mix genres up. I learned to use those results to identify the genres that are hardest for a model to distinguish.</p>
+
+              <details class="evidence">
+                <summary>Walk through the Genre Classification Lab</summary>
+                <ol class="walkthrough">
+                  <li><strong>Load dataset.</strong> Choose a local Music4All folder or use the bundled sample features. The app shows how many tracks it loaded for each genre.</li>
+                  <li><strong>Extract features.</strong> With local audio, choose a clip duration and compute numeric features from each track. The bundled sample already contains these features.</li>
+                  <li><strong>Run Naive Bayes.</strong> The app trains and evaluates the baseline and keeps the train and test split for the next step.</li>
+                  <li><strong>Compare five classifiers.</strong> The lab runs the comparison on that split and displays accuracy, macro F1 and confusion matrices.</li>
+                </ol>
+              </details>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="reflection" class="section reflection" aria-labelledby="reflection-title">
+        <div class="section-heading">
+          <h2 id="reflection-title">Reflection</h2>
+          <p>What changed in how I work</p>
+        </div>
+        <div class="reflection-grid">
+          <article aria-labelledby="analysis-title">
+            <h3 id="analysis-title">Data analysis and judgment</h3>
+            <p>In the PluggedIn demo, 19 of 20 stations came back as <em>Needs review</em>. At DoubleTree, the information about vehicle access was insufficient to confirm eligibility. Looking at the individual checks showed me how a summary status can hide the specific question a driver still needs to answer.</p>
+            <p>Next time, I would record the checks behind each review result, count which information is missing most often and check other sources for those fields first.</p>
+          </article>
+          <article aria-labelledby="communication-title">
+            <h3 id="communication-title">Communication</h3>
+            <p>While reviewing our five-minute presentation script, I noticed that one paragraph would fit more naturally in the second speaker’s section. I explained the transition I had in mind, and the team agreed to move the paragraph in the final script.</p>
+            <p>I learned to explain edits from the audience’s point of view. In future team presentations, I’ll read the handoffs aloud during rehearsal so we can hear where the next speaker needs more context.</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer shell">
+      <span>Sunghun Cho · Applied Data Science</span>
+      <a href="#about">Back to top <span aria-hidden="true">↑</span></a>
+    </footer>
+  </body>
+</html>
